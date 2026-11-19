@@ -1,0 +1,223 @@
+<style>
+.pp-page{--pp-r:12px}
+.pp-page .pp-lede{max-width:640px}
+.pp-e-apostolic{--ec:#a3312b}.pp-e-empire{--ec:#9a7414}.pp-e-early{--ec:#6a4fa3}.pp-e-reform{--ec:#2f7474}.pp-e-avignon{--ec:#a2582e}
+.pp-e-renaissance{--ec:#3e64a8}.pp-e-baroque{--ec:#94407a}.pp-e-modern{--ec:#3a7a48}.pp-e-council{--ec:#b8741c}
+.pp-page [class*=pp-e-]{--ecs:color-mix(in srgb,var(--ec) 78%,var(--tx));--ecb:color-mix(in srgb,var(--ec) 13%,var(--card))}
+.pp-tools{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0 8px;margin:0 0 6px;font-family:var(--font-sans)}
+.pp-bar{display:flex;gap:8px;align-items:stretch}
+.pp-q{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px}
+.pp-q:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.pp-q svg{width:18px;height:18px;flex:none;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round}
+.pp-q input{flex:1;min-width:0;border:0;background:none;color:var(--tx);font:16px var(--font-sans);outline:none;padding:8px 0}
+.pp-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.pp-chips::-webkit-scrollbar{display:none}
+.pp-chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 12px;min-height:34px;font:500 14px var(--font-sans);cursor:pointer;white-space:nowrap}
+.pp-chip small{color:var(--mut);font-weight:400;margin-left:4px}
+.pp-chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.pp-chip[aria-pressed=true] small{color:inherit;opacity:.75}
+.pp-count{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font:14px var(--font-sans);color:var(--mut);margin:12px 0 0}
+.pp-count button{border:0;background:none;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer;padding:0 2px}
+.pp-count .pp-tg{text-decoration:none;font-weight:500}
+.pp-cr{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pp-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--card)}
+.pp-count .pp-seg button{text-decoration:none;color:var(--mut);font:500 13px var(--font-sans);padding:5px 12px;border-radius:999px;transition:background .15s,color .15s}
+.pp-count .pp-seg button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+.pp-leg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pp-lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 11px;font:500 13px var(--font-sans);cursor:pointer;transition:opacity .15s}
+.pp-lg:hover{border-color:var(--ec)}
+.pp-lg i{width:10px;height:10px;border-radius:50%;background:var(--ec)}
+.pp-lg small{color:var(--mut)}
+.pp-lg[aria-pressed=false]{opacity:.5}.pp-lg[aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 2px var(--ec)}
+.pp-all-t{border:1px solid var(--line);border-radius:var(--pp-r);overflow:hidden;background:var(--card)}
+.doc .pp-tball tbody td.c-n{box-shadow:inset 4px 0 var(--ec)}
+.pp-tb .c-e{white-space:nowrap}
+.pp-et{display:inline-block;font:600 12px var(--font-sans);padding:3px 9px;border-radius:999px;background:var(--ecb);color:var(--ecs)}
+.doc details.pp-era{margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:var(--pp-r);background:var(--card);overflow:hidden;font-family:var(--font-sans);font-size:inherit}
+.doc details.pp-era>summary:after{content:none}
+.doc details.pp-era>summary,.doc details.pp-era[open]>summary{margin:0;font-weight:400;list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-left:5px solid var(--ec);transition:background .15s}
+.pp-era>summary::-webkit-details-marker{display:none}
+.pp-era>summary:hover{background:var(--ecb)}
+.doc details.pp-era[open]>summary{border-bottom:1px solid var(--line)}
+.doc .pp-era h2{flex:1;min-width:0;margin:0;padding:0;border:0;font-size:19px;line-height:1.25;scroll-margin-top:150px}
+.pp-era h2 small{display:block;font:400 13px var(--font-sans);color:var(--mut);margin-top:2px}
+.pp-stk{display:flex;flex:none;padding-left:10px}
+.pp-stk>*{width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:2px solid var(--card);margin-left:-10px;background:var(--ecb);overflow:hidden;transition:transform .2s}
+.pp-stk img{object-fit:cover;object-position:50% 20%}
+.pp-stk b{display:grid;place-items:center;font-size:11px;color:var(--tx)}
+.pp-era>summary:hover .pp-stk>*{transform:translateY(-3px)}
+.pp-era>summary:hover .pp-stk>:nth-child(2){transition-delay:.04s}.pp-era>summary:hover .pp-stk>:nth-child(3){transition-delay:.08s}.pp-era>summary:hover .pp-stk>:nth-child(4){transition-delay:.12s}
+.pp-chev{flex:none;width:20px;height:20px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pp-era[open] .pp-chev{transform:rotate(180deg)}
+.doc table.pp-tb{display:table;width:100%;border-collapse:collapse;margin:0;font-size:14px}
+.doc .pp-tb th{padding:0;background:var(--bg2);font-size:12px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.pp-tb th button{display:flex;align-items:center;gap:5px;width:100%;box-sizing:border-box;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:9px 12px;cursor:pointer;text-align:left}
+.pp-tb th button:hover{color:var(--tx)}
+.pp-tb th button:after{content:"↕";opacity:.35;font-size:13px}
+.pp-tb th[aria-sort=ascending] button,.pp-tb th[aria-sort=descending] button{color:var(--tx)}
+.pp-tb th[aria-sort=ascending] button:after{content:"↑";opacity:1;color:var(--ecs)}
+.pp-tb th[aria-sort=descending] button:after{content:"↓";opacity:1;color:var(--ecs)}
+.doc .pp-tb td{padding:7px 12px;vertical-align:middle}
+.pp-tb tbody tr{position:relative}
+.doc .pp-tb tr:has(td):hover td{background:var(--ecb)}
+.pp-tb .c-n{width:52px;font-weight:600;color:var(--ecs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-tb .c-y{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.pp-tb .c-l{width:22%;min-width:90px}
+.pp-who{display:flex;align-items:center;gap:12px;color:var(--tx);text-decoration:none;font:600 16px/1.25 var(--font-serif)}
+.pp-who:after{content:"";position:absolute;inset:0}
+.pp-who:focus-visible{outline:none}.pp-tb tr:has(.pp-who:focus-visible){outline:2px solid var(--ac);outline-offset:-2px}
+.pp-av0{flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;overflow:hidden;background:var(--ecb);border:2px solid var(--ecs);display:grid;place-items:center;transition:transform .18s}
+.pp-av0 img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pp-av0 svg{width:64%;height:64%;opacity:.4;color:var(--ecs)}
+.pp-tb tr:hover .pp-av0{transform:scale(1.14) rotate(-4deg)}
+.pp-len{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+.pp-len i{display:block;height:100%;width:var(--l);min-width:3px;border-radius:4px;background:var(--ec);transform-origin:left;animation:pp-grow .5s ease-out both}
+.pp-lt{display:block;font-size:12px;color:var(--mut);margin-top:3px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.pp-tb tr:hover .pp-lt,.pp-tb tr:focus-within .pp-lt{opacity:1}
+@keyframes pp-grow{from{transform:scaleX(0)}}
+.pp-ls{columns:2;font-size:14px;padding:12px 14px 12px 32px;margin:0}
+.pp-b{display:inline-block;font:600 11px/1 var(--font-sans);letter-spacing:.02em;padding:4px 7px;border-radius:999px;background:var(--acbg);color:var(--tx);white-space:nowrap}
+.pp-b.S{background:color-mix(in srgb,#c8a43c 30%,var(--card))}.pp-b.B{background:color-mix(in srgb,#5b8bd0 24%,var(--card))}
+.pp-b.V,.pp-b.G{background:color-mix(in srgb,#8c8c8c 20%,var(--card))}.pp-b.m{background:color-mix(in srgb,#b23a3a 22%,var(--card))}
+.pp-b.d{background:color-mix(in srgb,#5c46a0 22%,var(--card))}.pp-b.x{background:color-mix(in srgb,var(--tx) 9%,var(--card))}
+.pp-none{font:15px var(--font-sans);color:var(--mut);padding:30px 0;text-align:center}
+.pp-about{margin-top:48px}
+.pp-det{font-family:var(--font-serif)}
+.pp-crumb{display:flex;justify-content:space-between;align-items:center;gap:8px;font:14px var(--font-sans);margin:0 0 16px;flex-wrap:wrap}
+.pp-crumb a{color:var(--tx);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;display:inline-flex;align-items:center;gap:6px;min-height:24px}
+.pp-crumb a:hover{border-color:var(--ac)}
+.pp-prof{position:relative}
+.pp-nb{position:absolute;top:16px;right:18px;display:flex;gap:8px;font:14px var(--font-sans)}
+.pp-nb a.pp-arr{display:inline-flex;align-items:center;gap:5px;padding:4px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent);border-radius:999px;text-decoration:none;font-size:22px;line-height:1;color:var(--mut);transition:border-color .15s,transform .15s}
+.pp-nb a.pp-arr[rel=prev]{padding-left:11px}.pp-nb a.pp-arr[rel=next]{padding-right:11px}
+.pp-nb a.pp-arr:hover{color:var(--tx);border-color:var(--ac);transform:translateY(-1px)}
+.pp-fi{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;overflow:hidden;background:var(--bg2);font:600 12px var(--font-serif);color:var(--mut)}
+.pp-fi img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.pp-det{--pr:16px;--psh:0 1px 2px color-mix(in srgb,var(--tx) 8%,transparent),0 4px 16px color-mix(in srgb,var(--tx) 5%,transparent)}
+.pp-prof{background:var(--card);border:1px solid var(--line);border-radius:var(--pr);box-shadow:var(--psh);overflow:hidden;font-family:var(--font-sans)}
+.pp-cover{height:120px;background:radial-gradient(120% 140% at 85% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 60%),linear-gradient(180deg,var(--bg2),color-mix(in srgb,var(--bg2) 60%,var(--card)))}
+.pp-id{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:end;padding:0 24px 14px;margin-top:-64px}
+.pp-av{width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--bg2);border:5px solid var(--card);box-shadow:var(--psh);display:grid;place-items:center}
+.pp-av img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.pp-av span{font:600 34px var(--font-serif);color:var(--mut)}
+.pp-em{position:relative;display:grid;place-items:center;width:100%;height:100%}.pp-em svg{position:absolute;left:15%;top:15%;width:70%;height:70%;opacity:.22}
+.pp-em b{position:relative;font-weight:600;text-shadow:0 0 6px var(--bg2),0 0 2px var(--bg2)}.pp-av .pp-em b{font-size:34px}
+.doc .pp-idt h1{margin:0;font-size:32px;line-height:1.15}
+.pp-kick{font:14px var(--font-sans);color:var(--mut);margin:6px 0 0;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
+.pp-kick>span:not(.pp-b)+span:not(.pp-b):before{content:"·";margin-right:10px}
+.pp-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pp-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:10px;background:var(--bg2);color:var(--tx);text-decoration:none;font:600 14px var(--font-sans);border:1px solid var(--line)}
+.pp-btn:hover{border-color:var(--mut)}.pp-btn.pri{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pp-btn small{opacity:.7;font-weight:400}
+.doc .pp-tabs{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);padding:0 16px;margin:0 8px}
+.pp-tabs::-webkit-scrollbar{display:none}
+.pp-tabs a{flex:none;text-align:center;padding:12px 12px 10px;color:var(--mut);text-decoration:none;font:600 14px var(--font-sans);border-bottom:3px solid transparent}
+.pp-tabs a{display:inline-flex;align-items:center;justify-content:center;gap:7px}.pp-tabs svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pp-tabs small{font-weight:500;font-size:12px;padding:1px 7px;border-radius:999px;background:var(--bg2)}
+.pp-tabs a:hover{color:var(--tx)}.pp-tabs a.on{color:var(--tx);border-bottom-color:var(--ac)}
+.pp-fb{margin-top:16px;font-family:var(--font-sans)}
+.doc dl.pp-info{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.pp-box{background:var(--card);border:1px solid var(--line);border-radius:var(--pr);box-shadow:var(--psh);padding:16px 18px}
+.doc .pp-box h2,.doc .pp-box h3{margin:0 0 10px;font:700 18px/1.3 var(--font-sans);color:var(--tx)}
+.doc .pp-pan>h2:not(:first-child){margin-top:22px;padding-top:18px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.pp-bb.prose p{font:16.5px/1.65 var(--font-serif);margin:0 0 .8em}.pp-bb.prose p:last-child{margin:0}
+.pp-ln{color:var(--ac);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ac) 35%,transparent);text-underline-offset:2px}
+.pp-ln:hover{text-decoration-color:currentColor}
+.pp-status{margin:0 0 20px;font:17px/1.55 var(--font-serif);padding:2px 0 2px 14px;border-left:3px solid var(--ec)}
+.doc ol.pp-step{display:flex;list-style:none;margin:0 0 18px;padding:18px 0 0}
+.doc .pp-step li{flex:1 1 0;min-width:0;position:relative;margin:0;padding:26px 4px 0;text-align:center}
+.pp-step li:before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:16px;height:16px;margin-left:-8px;box-sizing:border-box;border-radius:50%;background:var(--card);border:3px solid var(--ecs)}
+.pp-step li:after{content:"";position:absolute;top:9px;right:50%;width:100%;height:4px;border-radius:2px;background:var(--line)}
+.pp-step li:first-child:after{display:none}
+.pp-step li.r:after{background:var(--ec)}.pp-step li.r:before{background:var(--ec)}
+.pp-step li.now:before{animation:pp-pulse 2s ease-out infinite}
+@keyframes pp-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ec) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.pp-step span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pp-step b{display:block;font:700 19px/1.25 var(--font-serif);color:var(--tx);font-variant-numeric:tabular-nums}
+.pp-step small{display:block;font-size:12.5px;color:var(--mut)}
+.pp-rg{position:absolute;z-index:2;top:-16px;left:0;transform:translateX(-50%);white-space:nowrap;font:600 12px/1.2 var(--font-sans);font-style:normal;color:var(--ecs)}
+.doc dl.pp-info{margin:0;font-size:13.5px}
+.pp-info div{padding:7px 11px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.pp-info dd small{font-size:12.5px}
+.pp-info dt{color:var(--mut);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.pp-info dd{margin:3px 0 0;line-height:1.45}.pp-info dd small{color:var(--mut)}
+.pp-cred{margin:10px 0 0;font-size:11.5px;line-height:1.4;color:var(--mut)}.pp-cred a{color:inherit}
+.pp-det h2{scroll-margin-top:16px}
+.doc .pp-did{list-style:none;margin:0;padding:0}
+.doc .pp-did li{position:relative;padding:8px 4px 8px 30px;margin:0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}.doc .pp-did li:last-child{border:0}
+.pp-why{margin:-6px 0 20px;padding:12px 16px;border-radius:var(--pp-r);background:var(--ecb);font:16px/1.55 var(--font-serif)}
+.pp-why b{display:block;font:600 12px/1.4 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ecs);margin:0 0 4px}
+.doc .pp-tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--ec)}
+.doc .pp-tl li{position:relative;margin:0;padding:6px 0 10px 16px;font-size:15.5px;line-height:1.45}
+.pp-tl li:before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--ec)}
+.pp-tl b{display:block;font:600 13px var(--font-sans);color:var(--ecs)}
+.pp-qs{display:grid;gap:12px}
+.doc .pp-qt{margin:0;padding:16px 18px;border-radius:var(--pp-r);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ec)}
+.doc .pp-qt blockquote{margin:0;padding:0;border:0}
+.doc .pp-qt p{margin:0;font:italic 18px/1.5 var(--font-serif)}
+.pp-qt p:before{content:"\201C"}.pp-qt p:after{content:"\201D"}
+.pp-qt figcaption{margin:8px 0 0;font:13px/1.4 var(--font-sans);color:var(--mut)}.pp-qt figcaption a{color:inherit}
+.doc .pp-dyk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.doc .pp-dyk li{margin:0;padding:16px;border-radius:var(--pp-r);background:var(--ecb);font-size:15px;line-height:1.5}
+.pp-dyk li:before{content:"?";display:grid;place-items:center;width:26px;height:26px;margin:0 0 8px;border-radius:50%;background:var(--ec);color:#fff;font:700 15px var(--font-sans)}
+.pp-did li:before{content:"";position:absolute;left:8px;top:14px;width:9px;height:9px;border-radius:3px;transform:rotate(45deg);background:var(--ac);opacity:.55}
+.pp-dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.pp-dq{margin:0 0 10px}
+.doc ol.pp-docs{list-style:none;padding:0;margin:0;font-family:var(--font-sans)}
+.doc .pp-docs li{margin:0;border-top:1px solid var(--line)}
+.pp-docs a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 4px;text-decoration:none;color:var(--tx)}
+.pp-docs a:hover b{text-decoration:underline}
+.pp-docs b{font:600 16px/1.35 var(--font-serif)}
+.pp-docs b:after{content:" ↗";font:13px var(--font-sans);color:var(--mut)}
+.pp-docs .s{grid-column:1;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pp-docs .y{grid-row:1;grid-column:2;font-size:12px;color:var(--mut);text-align:right;white-space:nowrap}
+.pp-docs .t{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.pp-all{display:inline-block;margin-top:14px;font:600 14px var(--font-sans)}
+@media (max-width:760px){
+ .doc .pp-tabs{padding:0;margin:0}.pp-tabs a{flex:1 1 auto;padding:12px 6px 10px}
+ .pp-id{grid-template-columns:1fr;justify-items:center;text-align:center;padding:0 16px 12px}.pp-kick,.pp-act{justify-content:center}.pp-av{width:128px;height:128px}.pp-cover{height:96px}.pp-nb{top:10px;left:12px;right:12px;justify-content:space-between}.pp-nb a[rel=next]:only-child{margin-left:auto}.pp-fi{width:38px;height:38px}.pp-box{padding:14px}}
+@media (max-width:640px){.doc .pp-idt h1{font-size:27px}
+ .pp-stk>:nth-child(n+3){display:none}.pp-ls{columns:1}
+ .doc .pp-tb td{padding:6px 8px}.pp-tb th button{padding:9px 8px}.pp-tb .c-n{width:40px}.pp-av0{width:38px;height:38px}.pp-who{gap:10px;font-size:15px}.pp-tb .c-l{width:60px;min-width:60px}.pp-tb .c-e{display:none}.pp-cr{margin-left:0}.pp-lt{display:none}}
+@media (max-width:400px){.pp-tb .c-l{display:none}}
+@media print{.pp-nb,.pp-tools,.pp-count,.pp-stk,.pp-chev,.pp-av0,.c-l,.pp-crumb,.pp-act,.pp-tabs,.pp-dtabs,.pp-dq,.pp-all,.pp-cover,.pp-cred{display:none!important}
+ .pp-prof,.pp-box{border:0!important;box-shadow:none!important;padding:0!important;background:none!important}
+ .pp-id{display:flex!important;align-items:center;gap:6mm;margin:0 0 6mm!important;padding:0 0 5mm!important;border-bottom:.6pt solid #cfc6b2}
+ .pp-av{width:28mm!important;height:28mm!important;border:0!important;box-shadow:none!important;flex:none}
+ .doc .pp-idt h1{font-size:24pt!important}
+ .pp-fb{display:block!important;margin:0!important}.pp-pan[hidden]{display:block!important}
+ .pp-box{margin:0 0 6mm!important;break-inside:auto}
+ .doc .pp-box h2{font-size:13pt!important;margin:0 0 2mm!important;padding-bottom:1mm;border-bottom:.4pt solid #e2dccd}
+ .pp-status{text-align:left!important;border:0!important;padding:0!important;font-style:italic}
+ .doc dl.pp-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1mm 6mm}
+ .pp-info div{border:0!important;padding:0!important;background:none!important}.pp-step li:before{background:#fff!important}
+ .pp-docs a{padding:1.5mm 0!important}.pp-docs b:after{display:none}.pp-docs .t{display:none!important}
+ .pp-era{border:0!important;break-inside:auto}.pp-era>summary{border-left:0!important;padding:3mm 0 1mm!important}.pp-tb tr{break-inside:avoid}.doc .pp-tb td{padding:1mm 2mm!important}}
+@media (prefers-reduced-motion:reduce){.pp-stk>*,.pp-chev,.pp-av0{transition:none}.pp-len i,.pp-step li.now:before{animation:none}}
+</style>
+<div class="wrap pp-page">
+<header class="page-head center painted" id="x-pp-top"><img alt="" class="ph-art" height="506" loading="lazy" src="art/i-keys-800.jpg" width="800"/><div class="ph-text"><span class="page-ico"></span><h1>The Popes</h1><p class="sub">From St. Peter to Leo XIV, all 267.</p></div><p class="ph-cap">Perugino · <cite>Giving the Keys to Saint Peter</cite></p></header>
+<p class="bb-lede pp-lede">Jesus gave Peter the keys of the kingdom and told him to feed his sheep. Every Bishop of Rome since has inherited that task. Here are all of them, in order: search by name, browse by era, or open any pope to read his life, what he did for the Church, and the documents he published, with links to the official texts on the Vatican’s website.</p>
+<div id="pp-app">
+<details class="pp-era pp-e-apostolic" id="pp-era-apostolic"><summary><h2>Apostles and Martyrs <small>33-311 · 31 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/peter">1st · Peter</a> (33-64)</li><li><a href="#popes/linus">2nd · Linus</a> (67-76)</li><li><a href="#popes/anacletus">3rd · Anacletus</a> (76-88)</li><li><a href="#popes/clement-i">4th · Clement I</a> (88-97)</li><li><a href="#popes/evaristus">5th · Evaristus</a> (97-105)</li><li><a href="#popes/alexander-i">6th · Alexander I</a> (105-115)</li><li><a href="#popes/sixtus-i">7th · Sixtus I</a> (115-125)</li><li><a href="#popes/telesphorus">8th · Telesphorus</a> (125-136)</li><li><a href="#popes/hyginus">9th · Hyginus</a> (136-140)</li><li><a href="#popes/pius-i">10th · Pius I</a> (140-155)</li><li><a href="#popes/anicetus">11th · Anicetus</a> (155-166)</li><li><a href="#popes/soter">12th · Soter</a> (166-175)</li><li><a href="#popes/eleutherius">13th · Eleutherius</a> (175-189)</li><li><a href="#popes/victor-i">14th · Victor I</a> (189-199)</li><li><a href="#popes/zephyrinus">15th · Zephyrinus</a> (199-217)</li><li><a href="#popes/callixtus-i">16th · Callixtus I</a> (217-222)</li><li><a href="#popes/urban-i">17th · Urban I</a> (222-230)</li><li><a href="#popes/pontian">18th · Pontian</a> (230-235)</li><li><a href="#popes/anterus">19th · Anterus</a> (235-236)</li><li><a href="#popes/fabian">20th · Fabian</a> (236-250)</li><li><a href="#popes/cornelius">21st · Cornelius</a> (251-253)</li><li><a href="#popes/lucius-i">22nd · Lucius I</a> (253-254)</li><li><a href="#popes/stephen-i">23rd · Stephen I</a> (254-257)</li><li><a href="#popes/sixtus-ii">24th · Sixtus II</a> (257-258)</li><li><a href="#popes/dionysius">25th · Dionysius</a> (260-268)</li><li><a href="#popes/felix-i">26th · Felix I</a> (269-274)</li><li><a href="#popes/eutychian">27th · Eutychian</a> (275-283)</li><li><a href="#popes/caius">28th · Caius</a> (283-296)</li><li><a href="#popes/marcellinus">29th · Marcellinus</a> (296-304)</li><li><a href="#popes/marcellus-i">30th · Marcellus I</a> (308-309)</li><li><a href="#popes/eusebius">31st · Eusebius</a> (309)</li></ol></details>
+<details class="pp-era pp-e-empire" id="pp-era-empire"><summary><h2>The Church and the Empire <small>311-590 · 32 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/miltiades">32nd · Miltiades</a> (311-314)</li><li><a href="#popes/sylvester-i">33rd · Sylvester I</a> (314-335)</li><li><a href="#popes/mark">34th · Mark</a> (336)</li><li><a href="#popes/julius-i">35th · Julius I</a> (337-352)</li><li><a href="#popes/liberius">36th · Liberius</a> (352-366)</li><li><a href="#popes/damasus-i">37th · Damasus I</a> (366-384)</li><li><a href="#popes/siricius">38th · Siricius</a> (384-399)</li><li><a href="#popes/anastasius-i">39th · Anastasius I</a> (399-401)</li><li><a href="#popes/innocent-i">40th · Innocent I</a> (401-417)</li><li><a href="#popes/zosimus">41st · Zosimus</a> (417-418)</li><li><a href="#popes/boniface-i">42nd · Boniface I</a> (418-422)</li><li><a href="#popes/celestine-i">43rd · Celestine I</a> (422-432)</li><li><a href="#popes/sixtus-iii">44th · Sixtus III</a> (432-440)</li><li><a href="#popes/leo-i">45th · Leo I</a> (440-461)</li><li><a href="#popes/hilarius">46th · Hilarius</a> (461-468)</li><li><a href="#popes/simplicius">47th · Simplicius</a> (468-483)</li><li><a href="#popes/felix-iii">48th · Felix III</a> (483-492)</li><li><a href="#popes/gelasius-i">49th · Gelasius I</a> (492-496)</li><li><a href="#popes/anastasius-ii">50th · Anastasius II</a> (496-498)</li><li><a href="#popes/symmachus">51st · Symmachus</a> (498-514)</li><li><a href="#popes/hormisdas">52nd · Hormisdas</a> (514-523)</li><li><a href="#popes/john-i">53rd · John I</a> (523-526)</li><li><a href="#popes/felix-iv">54th · Felix IV</a> (526-530)</li><li><a href="#popes/boniface-ii">55th · Boniface II</a> (530-532)</li><li><a href="#popes/john-ii">56th · John II</a> (533-535)</li><li><a href="#popes/agapetus-i">57th · Agapetus I</a> (535-536)</li><li><a href="#popes/silverius">58th · Silverius</a> (536-537)</li><li><a href="#popes/vigilius">59th · Vigilius</a> (537-555)</li><li><a href="#popes/pelagius-i">60th · Pelagius I</a> (556-561)</li><li><a href="#popes/john-iii">61st · John III</a> (561-574)</li><li><a href="#popes/benedict-i">62nd · Benedict I</a> (575-579)</li><li><a href="#popes/pelagius-ii">63rd · Pelagius II</a> (579-590)</li></ol></details>
+<details class="pp-era pp-e-early" id="pp-era-early"><summary><h2>The Early Middle Ages <small>590-1049 · 86 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/gregory-i">64th · Gregory I</a> (590-604)</li><li><a href="#popes/sabinian">65th · Sabinian</a> (604-606)</li><li><a href="#popes/boniface-iii">66th · Boniface III</a> (607)</li><li><a href="#popes/boniface-iv">67th · Boniface IV</a> (608-615)</li><li><a href="#popes/adeodatus-i">68th · Adeodatus I</a> (615-618)</li><li><a href="#popes/boniface-v">69th · Boniface V</a> (619-625)</li><li><a href="#popes/honorius-i">70th · Honorius I</a> (625-638)</li><li><a href="#popes/severinus">71st · Severinus</a> (640)</li><li><a href="#popes/john-iv">72nd · John IV</a> (640-642)</li><li><a href="#popes/theodore-i">73rd · Theodore I</a> (642-649)</li><li><a href="#popes/martin-i">74th · Martin I</a> (649-655)</li><li><a href="#popes/eugene-i">75th · Eugene I</a> (654-657)</li><li><a href="#popes/vitalian">76th · Vitalian</a> (657-672)</li><li><a href="#popes/adeodatus-ii">77th · Adeodatus II</a> (672-676)</li><li><a href="#popes/donus">78th · Donus</a> (676-678)</li><li><a href="#popes/agatho">79th · Agatho</a> (678-681)</li><li><a href="#popes/leo-ii">80th · Leo II</a> (682-683)</li><li><a href="#popes/benedict-ii">81st · Benedict II</a> (684-685)</li><li><a href="#popes/john-v">82nd · John V</a> (685-686)</li><li><a href="#popes/conon">83rd · Conon</a> (686-687)</li><li><a href="#popes/sergius-i">84th · Sergius I</a> (687-701)</li><li><a href="#popes/john-vi">85th · John VI</a> (701-705)</li><li><a href="#popes/john-vii">86th · John VII</a> (705-707)</li><li><a href="#popes/sisinnius">87th · Sisinnius</a> (708)</li><li><a href="#popes/constantine">88th · Constantine</a> (708-715)</li><li><a href="#popes/gregory-ii">89th · Gregory II</a> (715-731)</li><li><a href="#popes/gregory-iii">90th · Gregory III</a> (731-741)</li><li><a href="#popes/zachary">91st · Zachary</a> (741-752)</li><li><a href="#popes/stephen-ii">92nd · Stephen II</a> (752-757)</li><li><a href="#popes/paul-i">93rd · Paul I</a> (757-767)</li><li><a href="#popes/stephen-iii">94th · Stephen III</a> (768-772)</li><li><a href="#popes/adrian-i">95th · Adrian I</a> (772-795)</li><li><a href="#popes/leo-iii">96th · Leo III</a> (795-816)</li><li><a href="#popes/stephen-iv">97th · Stephen IV</a> (816-817)</li><li><a href="#popes/paschal-i">98th · Paschal I</a> (817-824)</li><li><a href="#popes/eugene-ii">99th · Eugene II</a> (824-827)</li><li><a href="#popes/valentine">100th · Valentine</a> (827)</li><li><a href="#popes/gregory-iv">101st · Gregory IV</a> (827-844)</li><li><a href="#popes/sergius-ii">102nd · Sergius II</a> (844-847)</li><li><a href="#popes/leo-iv">103rd · Leo IV</a> (847-855)</li><li><a href="#popes/benedict-iii">104th · Benedict III</a> (855-858)</li><li><a href="#popes/nicholas-i">105th · Nicholas I</a> (858-867)</li><li><a href="#popes/adrian-ii">106th · Adrian II</a> (867-872)</li><li><a href="#popes/john-viii">107th · John VIII</a> (872-882)</li><li><a href="#popes/marinus-i">108th · Marinus I</a> (882-884)</li><li><a href="#popes/adrian-iii">109th · Adrian III</a> (884-885)</li><li><a href="#popes/stephen-v">110th · Stephen V</a> (885-891)</li><li><a href="#popes/formosus">111th · Formosus</a> (891-896)</li><li><a href="#popes/boniface-vi">112th · Boniface VI</a> (896)</li><li><a href="#popes/stephen-vi">113th · Stephen VI</a> (896-897)</li><li><a href="#popes/romanus">114th · Romanus</a> (897)</li><li><a href="#popes/theodore-ii">115th · Theodore II</a> (897)</li><li><a href="#popes/john-ix">116th · John IX</a> (898-900)</li><li><a href="#popes/benedict-iv">117th · Benedict IV</a> (900-903)</li><li><a href="#popes/leo-v">118th · Leo V</a> (903)</li><li><a href="#popes/sergius-iii">119th · Sergius III</a> (904-911)</li><li><a href="#popes/anastasius-iii">120th · Anastasius III</a> (911-913)</li><li><a href="#popes/lando">121st · Lando</a> (913-914)</li><li><a href="#popes/john-x">122nd · John X</a> (914-928)</li><li><a href="#popes/leo-vi">123rd · Leo VI</a> (928)</li><li><a href="#popes/stephen-vii">124th · Stephen VII</a> (928-931)</li><li><a href="#popes/john-xi">125th · John XI</a> (931-935)</li><li><a href="#popes/leo-vii">126th · Leo VII</a> (936-939)</li><li><a href="#popes/stephen-viii">127th · Stephen VIII</a> (939-942)</li><li><a href="#popes/marinus-ii">128th · Marinus II</a> (942-946)</li><li><a href="#popes/agapetus-ii">129th · Agapetus II</a> (946-955)</li><li><a href="#popes/john-xii">130th · John XII</a> (955-964)</li><li><a href="#popes/leo-viii">131st · Leo VIII</a> (963-965)</li><li><a href="#popes/benedict-v">132nd · Benedict V</a> (964)</li><li><a href="#popes/john-xiii">133rd · John XIII</a> (965-972)</li><li><a href="#popes/benedict-vi">134th · Benedict VI</a> (973-974)</li><li><a href="#popes/benedict-vii">135th · Benedict VII</a> (974-983)</li><li><a href="#popes/john-xiv">136th · John XIV</a> (983-984)</li><li><a href="#popes/john-xv">137th · John XV</a> (985-996)</li><li><a href="#popes/gregory-v">138th · Gregory V</a> (996-999)</li><li><a href="#popes/sylvester-ii">139th · Sylvester II</a> (999-1003)</li><li><a href="#popes/john-xvii">140th · John XVII</a> (1003)</li><li><a href="#popes/john-xviii">141st · John XVIII</a> (1003-1009)</li><li><a href="#popes/sergius-iv">142nd · Sergius IV</a> (1009-1012)</li><li><a href="#popes/benedict-viii">143rd · Benedict VIII</a> (1012-1024)</li><li><a href="#popes/john-xix">144th · John XIX</a> (1024-1032)</li><li><a href="#popes/benedict-ix">145th · Benedict IX</a> (1032-1048)</li><li><a href="#popes/sylvester-iii">146th · Sylvester III</a> (1045)</li><li><a href="#popes/gregory-vi">148th · Gregory VI</a> (1045-1046)</li><li><a href="#popes/clement-ii">149th · Clement II</a> (1046-1047)</li><li><a href="#popes/damasus-ii">151st · Damasus II</a> (1048)</li></ol></details>
+<details class="pp-era pp-e-reform" id="pp-era-reform"><summary><h2>Reform and Crusades <small>1049-1305 · 43 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/leo-ix">152nd · Leo IX</a> (1049-1054)</li><li><a href="#popes/victor-ii">153rd · Victor II</a> (1055-1057)</li><li><a href="#popes/stephen-ix">154th · Stephen IX</a> (1057-1058)</li><li><a href="#popes/nicholas-ii">155th · Nicholas II</a> (1058-1061)</li><li><a href="#popes/alexander-ii">156th · Alexander II</a> (1061-1073)</li><li><a href="#popes/gregory-vii">157th · Gregory VII</a> (1073-1085)</li><li><a href="#popes/victor-iii">158th · Victor III</a> (1086-1087)</li><li><a href="#popes/urban-ii">159th · Urban II</a> (1088-1099)</li><li><a href="#popes/paschal-ii">160th · Paschal II</a> (1099-1118)</li><li><a href="#popes/gelasius-ii">161st · Gelasius II</a> (1118-1119)</li><li><a href="#popes/callixtus-ii">162nd · Callixtus II</a> (1119-1124)</li><li><a href="#popes/honorius-ii">163rd · Honorius II</a> (1124-1130)</li><li><a href="#popes/innocent-ii">164th · Innocent II</a> (1130-1143)</li><li><a href="#popes/celestine-ii">165th · Celestine II</a> (1143-1144)</li><li><a href="#popes/lucius-ii">166th · Lucius II</a> (1144-1145)</li><li><a href="#popes/eugene-iii">167th · Eugene III</a> (1145-1153)</li><li><a href="#popes/anastasius-iv">168th · Anastasius IV</a> (1153-1154)</li><li><a href="#popes/adrian-iv">169th · Adrian IV</a> (1154-1159)</li><li><a href="#popes/alexander-iii">170th · Alexander III</a> (1159-1181)</li><li><a href="#popes/lucius-iii">171st · Lucius III</a> (1181-1185)</li><li><a href="#popes/urban-iii">172nd · Urban III</a> (1185-1187)</li><li><a href="#popes/gregory-viii">173rd · Gregory VIII</a> (1187)</li><li><a href="#popes/clement-iii">174th · Clement III</a> (1187-1191)</li><li><a href="#popes/celestine-iii">175th · Celestine III</a> (1191-1198)</li><li><a href="#popes/innocent-iii">176th · Innocent III</a> (1198-1216)</li><li><a href="#popes/honorius-iii">177th · Honorius III</a> (1216-1227)</li><li><a href="#popes/gregory-ix">178th · Gregory IX</a> (1227-1241)</li><li><a href="#popes/celestine-iv">179th · Celestine IV</a> (1241)</li><li><a href="#popes/innocent-iv">180th · Innocent IV</a> (1243-1254)</li><li><a href="#popes/alexander-iv">181st · Alexander IV</a> (1254-1261)</li><li><a href="#popes/urban-iv">182nd · Urban IV</a> (1261-1264)</li><li><a href="#popes/clement-iv">183rd · Clement IV</a> (1265-1268)</li><li><a href="#popes/gregory-x">184th · Gregory X</a> (1271-1276)</li><li><a href="#popes/innocent-v">185th · Innocent V</a> (1276)</li><li><a href="#popes/adrian-v">186th · Adrian V</a> (1276)</li><li><a href="#popes/john-xxi">187th · John XXI</a> (1276-1277)</li><li><a href="#popes/nicholas-iii">188th · Nicholas III</a> (1277-1280)</li><li><a href="#popes/martin-iv">189th · Martin IV</a> (1281-1285)</li><li><a href="#popes/honorius-iv">190th · Honorius IV</a> (1285-1287)</li><li><a href="#popes/nicholas-iv">191st · Nicholas IV</a> (1288-1292)</li><li><a href="#popes/celestine-v">192nd · Celestine V</a> (1294)</li><li><a href="#popes/boniface-viii">193rd · Boniface VIII</a> (1294-1303)</li><li><a href="#popes/benedict-xi">194th · Benedict XI</a> (1303-1304)</li></ol></details>
+<details class="pp-era pp-e-avignon" id="pp-era-avignon"><summary><h2>Avignon and the Great Schism <small>1305-1417 · 11 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/clement-v">195th · Clement V</a> (1305-1314)</li><li><a href="#popes/john-xxii">196th · John XXII</a> (1316-1334)</li><li><a href="#popes/benedict-xii">197th · Benedict XII</a> (1334-1342)</li><li><a href="#popes/clement-vi">198th · Clement VI</a> (1342-1352)</li><li><a href="#popes/innocent-vi">199th · Innocent VI</a> (1352-1362)</li><li><a href="#popes/urban-v">200th · Urban V</a> (1362-1370)</li><li><a href="#popes/gregory-xi">201st · Gregory XI</a> (1370-1378)</li><li><a href="#popes/urban-vi">202nd · Urban VI</a> (1378-1389)</li><li><a href="#popes/boniface-ix">203rd · Boniface IX</a> (1389-1404)</li><li><a href="#popes/innocent-vii">204th · Innocent VII</a> (1404-1406)</li><li><a href="#popes/gregory-xii">205th · Gregory XII</a> (1406-1415)</li></ol></details>
+<details class="pp-era pp-e-renaissance" id="pp-era-renaissance"><summary><h2>Renaissance and Reformation <small>1417-1605 · 26 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/martin-v">206th · Martin V</a> (1417-1431)</li><li><a href="#popes/eugene-iv">207th · Eugene IV</a> (1431-1447)</li><li><a href="#popes/nicholas-v">208th · Nicholas V</a> (1447-1455)</li><li><a href="#popes/callixtus-iii">209th · Callixtus III</a> (1455-1458)</li><li><a href="#popes/pius-ii">210th · Pius II</a> (1458-1464)</li><li><a href="#popes/paul-ii">211th · Paul II</a> (1464-1471)</li><li><a href="#popes/sixtus-iv">212th · Sixtus IV</a> (1471-1484)</li><li><a href="#popes/innocent-viii">213th · Innocent VIII</a> (1484-1492)</li><li><a href="#popes/alexander-vi">214th · Alexander VI</a> (1492-1503)</li><li><a href="#popes/pius-iii">215th · Pius III</a> (1503)</li><li><a href="#popes/julius-ii">216th · Julius II</a> (1503-1513)</li><li><a href="#popes/leo-x">217th · Leo X</a> (1513-1521)</li><li><a href="#popes/adrian-vi">218th · Adrian VI</a> (1522-1523)</li><li><a href="#popes/clement-vii">219th · Clement VII</a> (1523-1534)</li><li><a href="#popes/paul-iii">220th · Paul III</a> (1534-1549)</li><li><a href="#popes/julius-iii">221st · Julius III</a> (1550-1555)</li><li><a href="#popes/marcellus-ii">222nd · Marcellus II</a> (1555)</li><li><a href="#popes/paul-iv">223rd · Paul IV</a> (1555-1559)</li><li><a href="#popes/pius-iv">224th · Pius IV</a> (1559-1565)</li><li><a href="#popes/pius-v">225th · Pius V</a> (1566-1572)</li><li><a href="#popes/gregory-xiii">226th · Gregory XIII</a> (1572-1585)</li><li><a href="#popes/sixtus-v">227th · Sixtus V</a> (1585-1590)</li><li><a href="#popes/urban-vii">228th · Urban VII</a> (1590)</li><li><a href="#popes/gregory-xiv">229th · Gregory XIV</a> (1590-1591)</li><li><a href="#popes/innocent-ix">230th · Innocent IX</a> (1591)</li><li><a href="#popes/clement-viii">231st · Clement VIII</a> (1592-1605)</li></ol></details>
+<details class="pp-era pp-e-baroque" id="pp-era-baroque"><summary><h2>Baroque and Enlightenment <small>1605-1800 · 19 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/leo-xi">232nd · Leo XI</a> (1605)</li><li><a href="#popes/paul-v">233rd · Paul V</a> (1605-1621)</li><li><a href="#popes/gregory-xv">234th · Gregory XV</a> (1621-1623)</li><li><a href="#popes/urban-viii">235th · Urban VIII</a> (1623-1644)</li><li><a href="#popes/innocent-x">236th · Innocent X</a> (1644-1655)</li><li><a href="#popes/alexander-vii">237th · Alexander VII</a> (1655-1667)</li><li><a href="#popes/clement-ix">238th · Clement IX</a> (1667-1669)</li><li><a href="#popes/clement-x">239th · Clement X</a> (1670-1676)</li><li><a href="#popes/innocent-xi">240th · Innocent XI</a> (1676-1689)</li><li><a href="#popes/alexander-viii">241st · Alexander VIII</a> (1689-1691)</li><li><a href="#popes/innocent-xii">242nd · Innocent XII</a> (1691-1700)</li><li><a href="#popes/clement-xi">243rd · Clement XI</a> (1700-1721)</li><li><a href="#popes/innocent-xiii">244th · Innocent XIII</a> (1721-1724)</li><li><a href="#popes/benedict-xiii">245th · Benedict XIII</a> (1724-1730)</li><li><a href="#popes/clement-xii">246th · Clement XII</a> (1730-1740)</li><li><a href="#popes/benedict-xiv">247th · Benedict XIV</a> (1740-1758)</li><li><a href="#popes/clement-xiii">248th · Clement XIII</a> (1758-1769)</li><li><a href="#popes/clement-xiv">249th · Clement XIV</a> (1769-1774)</li><li><a href="#popes/pius-vi">250th · Pius VI</a> (1775-1799)</li></ol></details>
+<details class="pp-era pp-e-modern" id="pp-era-modern"><summary><h2>Revolution and the Modern World <small>1800-1958 · 10 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/pius-vii">251st · Pius VII</a> (1800-1823)</li><li><a href="#popes/leo-xii">252nd · Leo XII</a> (1823-1829)</li><li><a href="#popes/pius-viii">253rd · Pius VIII</a> (1829-1830)</li><li><a href="#popes/gregory-xvi">254th · Gregory XVI</a> (1831-1846)</li><li><a href="#popes/pius-ix">255th · Pius IX</a> (1846-1878)</li><li><a href="#popes/leo-xiii">256th · Leo XIII</a> (1878-1903)</li><li><a href="#popes/pius-x">257th · Pius X</a> (1903-1914)</li><li><a href="#popes/benedict-xv">258th · Benedict XV</a> (1914-1922)</li><li><a href="#popes/pius-xi">259th · Pius XI</a> (1922-1939)</li><li><a href="#popes/pius-xii">260th · Pius XII</a> (1939-1958)</li></ol></details>
+<details class="pp-era pp-e-council" id="pp-era-council"><summary><h2>The Council and Today <small>1958-today · 7 popes</small></h2></summary><ol class="pp-ls"><li><a href="#popes/john-xxiii">261st · John XXIII</a> (1958-1963)</li><li><a href="#popes/paul-vi">262nd · Paul VI</a> (1963-1978)</li><li><a href="#popes/john-paul-i">263rd · John Paul I</a> (1978)</li><li><a href="#popes/john-paul-ii">264th · John Paul II</a> (1978-2005)</li><li><a href="#popes/benedict-xvi">265th · Benedict XVI</a> (2005-2013)</li><li><a href="#popes/francis">266th · Francis</a> (2013-2025)</li><li><a href="#popes/leo-xiv">267th · Leo XIV</a> (2025-)</li></ol></details>
+</div>
+<section class="bb-sec pp-about" id="pp-about"><h2>About this list</h2><div class="prose">
+<p>The numbering follows the official list of the Holy See, the one printed in the Vatican’s yearbook, the <i>Annuario Pontificio</i>. Leo XIV is the 267th pope. Benedict IX, who held the office three separate times in the eleventh century, is counted at each of his three reigns (145th, 147th and 150th), so 265 men have been pope.</p>
+<p>A priest named Stephen was elected in March 752 and died a few days later, before he was consecrated. Older lists counted him as Stephen II, but the official list has left him out since 1961, which is why the later Stephens are sometimes given two numbers, such as Stephen II (III). Antipopes, men who claimed the papacy against a lawful pope, are not included.</p>
+<p>For the first centuries the dates are those of tradition: the early lists of Roman bishops give the order and the approximate length of each reign, but rarely exact dates, and much of what later writers said about these popes, especially in the <i>Liber Pontificalis</i>, cannot be checked. Where a story is legend or uncertain, the pope’s page says so. Dates of election are given as recorded at the time (before 1582, in the Julian calendar).</p>
+<p>The documents on each pope’s page link to the Holy See’s website, vatican.va, which publishes papal texts mostly from Leo XIII (1878) onward, with a selection from earlier centuries. Some are available only in Latin or Italian; the list says so. Each list is a selection of the most important texts; the Vatican’s site has the rest.</p>
+</div></section>
+<section class="bb-sec" id="pp-sources"><h2>Sources</h2><div class="prose"><ul>
+<li>The Holy See, <a href="https://www.vatican.va/content/vatican/en/holy-father.html" rel="noopener" target="_blank">The Supreme Pontiffs</a>, with the documents of each pope</li>
+<li><i>Annuario Pontificio</i> (Vatican City: Libreria Editrice Vaticana), the official list of the Roman Pontiffs</li>
+<li>J. N. D. Kelly and Michael Walsh, <i>The Oxford Dictionary of Popes</i>, 2nd ed. (Oxford University Press, 2010)</li>
+<li>Eamon Duffy, <i>Saints and Sinners: A History of the Popes</i>, 4th ed. (Yale University Press, 2014)</li>
+<li>Portraits: mosaics, paintings, prints and photographs from <a href="https://commons.wikimedia.org" rel="noopener" target="_blank">Wikimedia Commons</a> and the Rijksmuseum, Amsterdam (through <a href="https://www.europeana.eu" rel="noopener" target="_blank">Europeana</a>), in the public domain or under a Creative Commons licence; each pope’s page names its source, and its author where the licence asks for it. Popes without a portrait show the keys of Peter and their number.</li>
+<li>Eusebius of Caesarea, <i>Church History</i>, and St. Irenaeus of Lyons, <i>Against Heresies</i> III.3, for the early Bishops of Rome</li>
+</ul></div></section>
+</div>
